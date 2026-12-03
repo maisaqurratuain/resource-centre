@@ -184,6 +184,142 @@ def go():
 
     print("Good bye.")
 
+def add_item(cameras, laptops):
+    print_header("Add an item")
+    print("\nItem types:")
+    print("1. Digital Camera")
+    print("2. Laptop")
+     
+    item_type = int(input("Enter option to select item type > "))
+     
+    if item_type == 1:
+        tag = input("Enter asset tag > ")
+        desc = input("Enter description > ")
+        cameras.append([tag, desc, "Yes", ""])
+        print("Digital camera added.")
+    elif item_type == 2:
+        tag = input("Enter asset tag > ")
+        desc = input("Enter description > ")
+        laptops.append([tag, desc, "Yes", ""])
+        print("Laptop added.")
+    
+    else:
+        print("Invalid item type.")
 
+
+def display_item(cameras, laptops):
+    print_header("Display available items")
+    print("\nDigital Cameras:")
+    for i in cameras:
+        if i[2] == "Yes":
+            print(i[0], i[1])
+    
+    print("\nLaptops:")
+    for i in laptops:
+        if i[2] == "Yes":
+            print(i[0], i[1])
+
+
+def loan_item(cameras, laptops):
+    print_header("Loan an item")
+    print("\nItem types:")
+    print("1. Digital Camera")
+    print("2. Laptop")
+    
+    item_type = int(input("Enter option to select item type > "))
+    
+    if item_type == 1:
+        print("\nAvailable Cameras:")
+        for i in cameras:
+            if i[2] == "Yes":
+                print(i[0], i[1])
+    
+        tag = input("Enter asset tag > ")
+        due_date = input("Enter due date > ")
+    
+        for i in cameras:
+            if i[0] == tag and i[2] == "Yes":
+                i[2] = "No"
+                i[3] = due_date
+                print("Camera", tag, "loaned out.")
+                break
+    
+    elif item_type == 2:
+        print("\nAvailable Laptops:")
+        for i in laptops:
+            if i[2] == "Yes":
+                print(i[0], i[1])
+    
+        tag = input("Enter asset tag > ")
+        due_date = input("Enter due date > ")
+    
+        for i in laptops:
+            if i[0] == tag and i[2] == "Yes":
+                i[2] = "No"
+                i[3] = due_date
+                print("Laptop", tag, "loaned out.")
+                break
+    
+    else:
+        print("Invalid item type.")
+
+
+def return_item(cameras, laptops):
+    print_header("Return an item")
+    print("\nItem types:")
+    print("1. Digital Camera")
+    print("2. Laptop")
+    
+    item_type = int(input("Enter option to select item type > "))
+    
+    if item_type == 1:
+        tag = input("Enter asset tag > ")
+    
+        for i in cameras:
+            if i[0] == tag:
+                i[2] = "Yes"
+                i[3] = ""
+                print("Camera", tag, "returned.")
+                break
+    
+    elif item_type == 2:
+        tag = input("Enter asset tag > ")
+    
+        for i in laptops:
+            if i[0] == tag:
+                i[2] = "Yes"
+                i[3] = ""
+                print("Laptop", tag, "returned.")
+                break
+    
+    else:
+        print("Invalid item type.")
+
+
+def display_counts(cameras, laptops):
+    print_header("Available Items Summary")
+    
+    print("Cameras available:", count_available(cameras))
+    print("Laptops available:", count_available(laptops))
+
+
+
+def go():
+    choice = menu()
+    while choice != 0:
+        if choice == 1:
+            add_item(cameras, laptops)
+        elif choice == 2:
+            display_item(cameras, laptops)
+        elif choice == 3:
+            loan_item(cameras, laptops)
+        elif choice == 4:
+            return_item(cameras, laptops)
+        elif choice == 5:
+            display_counts(cameras, laptops)
+        else:
+            print("Invalid choice.")
+        choice = menu()
+    print("Goodbye.")
 
 go()
